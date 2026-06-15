@@ -1,0 +1,108 @@
+# CareerOS - Next.js 15 App Router Folder Structure
+
+careeros/
+├── app/
+│   ├── (auth)/
+│   │   ├── login/
+│   │   │   └── page.tsx
+│   │   ├── register/
+│   │   │   └── page.tsx
+│   │   ├── forgot-password/
+│   │   │   └── page.tsx
+│   │   └── layout.tsx                 # Auth layout (centered, minimal)
+│   │
+│   ├── (dashboard)/
+│   │   ├── student/
+│   │   │   ├── dashboard/
+│   │   │   │   └── page.tsx           # Student overview
+│   │   │   ├── profile/
+│   │   │   │   └── page.tsx           # 360° Profile Page
+│   │   │   ├── resume/
+│   │   │   │   └── page.tsx           # Resume Intelligence & ATS
+│   │   │   ├── roadmap/
+│   │   │   │   └── page.tsx           # 30/60/90/120 Day Career Roadmap
+│   │   │   └── insights/
+│   │   │       └── page.tsx           # Career Insights & Salary Predictions
+│   │   │
+│   │   ├── officer/
+│   │   │   ├── dashboard/
+│   │   │   │   └── page.tsx           # Executive Dashboard
+│   │   │   ├── students/
+│   │   │   │   ├── page.tsx           # Student Directory (Search, Filter, Sort)
+│   │   │   │   └── [id]/
+│   │   │   │       └── page.tsx       # Officer view of student 360°
+│   │   │   ├── departments/
+│   │   │   │   └── page.tsx           # Department benchmarking
+│   │   │   ├── at-risk/
+│   │   │   │   └── page.tsx           # Risk detection & intervention
+│   │   │   └── analytics/
+│   │   │       └── page.tsx           # Institution-wide analytics
+│   │   │
+│   │   ├── admin/
+│   │   │   ├── dashboard/
+│   │   │   │   └── page.tsx           # Admin overview
+│   │   │   ├── users/
+│   │   │   │   └── page.tsx           # User & role management
+│   │   │   └── settings/
+│   │   │       └── page.tsx           # Institution settings, permissions
+│   │   │
+│   │   └── layout.tsx                 # Dashboard layout (Sidebar, TopNav, Notifications)
+│   │
+│   ├── api/
+│   │   ├── auth/
+│   │   │   └── [...nextauth]/
+│   │   │       └── route.ts           # Auth.js configuration
+│   │   ├── upload/
+│   │   │   └── route.ts               # Cloudinary resume upload endpoint
+│   │   └── webhooks/
+│   │       └── stripe/
+│   │           └── route.ts           # (Future) SaaS subscription webhooks
+│   │
+│   ├── globals.css                    # Tailwind + custom animations
+│   ├── layout.tsx                     # Root layout (Fonts, Providers)
+│   └── page.tsx                       # Landing page / redirect
+│
+├── components/
+│   ├── ui/                            # shadcn/ui components (button, card, input, etc.)
+│   ├── dashboard/
+│   │   ├── sidebar.tsx
+│   │   ├── top-nav.tsx
+│   │   └── notification-bell.tsx
+│   ├── student/
+│   │   ├── readiness-gauge.tsx
+│   │   ├── skill-radar.tsx
+│   │   ├── recruiter-perspective.tsx
+│   │   └── roadmap-timeline.tsx
+│   ├── officer/
+│   │   ├── stat-card.tsx
+│   │   ├── department-bar-chart.tsx
+│   │   └── at-risk-table.tsx
+│   └── shared/
+│       ├── file-uploader.tsx          # Drag & drop resume upload
+│       └── ai-loading-state.tsx       # Premium skeleton/loader for AI generation
+│
+├── lib/
+│   ├── prisma.ts                      # Prisma client singleton
+│   ├── auth.ts                        # Auth.js configuration & RBAC helpers
+│   ├── cloudinary.ts                  # Cloudinary upload utility
+│   └── utils.ts                       # cn() utility, formatters
+│
+├── actions/                           # Next.js Server Actions
+│   ├── student.ts                     # CRUD for student profile
+│   ├── resume.ts                      # Upload & parse resume
+│   ├── ai-analysis.ts                 # OpenAI API calls for skill gap, recruiter view, ATS
+│   ├── readiness.ts                   # Calculate and save readiness scores
+│   └── notifications.ts               # Create and manage notifications
+│
+├── prisma/
+│   ├── schema.prisma                  # Database schema (provided above)
+│   └── seed.ts                        # Mock data for development
+│
+├── public/
+│   └── fonts/                         # Local font files (Plus Jakarta Sans, Inter)
+│
+├── .env.local                         # Environment variables
+├── next.config.ts                     # Next.js 15 configuration
+├── tailwind.config.ts                 # Tailwind configuration with custom colors
+├── tsconfig.json
+└── package.json

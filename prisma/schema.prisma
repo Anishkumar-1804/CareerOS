@@ -1,0 +1,259 @@
+// CareerOS - AI Employability Intelligence Platform
+// Prisma Schema for MySQL (PlanetScale / Local MySQL)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  STUDENT
+  PLACEMENT_OFFICER
+  ADMIN
+}
+
+enum ReadinessLevel {
+  EXCELLENT
+  PLACEMENT_READY
+  IMPROVING
+  NEEDS_ATTENTION
+  HIGH_RISK
+}
+
+enum RiskFactor {
+  LOW_CGPA
+  MISSING_PROJECTS
+  POOR_PROFILE_COMPLETION
+  WEAK_SKILLS
+  NO_CERTIFICATIONS
+  LOW_READINESS
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  passwordHash  String
+  role          Role
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  lastLogin     DateTime?
+  
+  student       Student?
+  officer       PlacementOfficer?
+  admin         Admin?
+  notifications Notification[]
+  activityLogs  ActivityLog[]
+}
+
+model Department {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  code        String   @unique
+  students    Student[]
+  officers    PlacementOfficer[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Student {
+  id                String    @id @default(cuid())
+  userId            String    @unique
+  user              User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  departmentId      String
+  department        Department @relation(fields: [departmentId], references: [id])
+  
+  // Personal Info
+  firstName         String
+  lastName          String
+  gender            String?   // Added per requirements
+  phone             String?
+  location          String?
+  linkedinUrl       String?
+  githubUrl         String?
+  portfolioUrl      String?
+  profilePicture    String?
+  profileCompleteness Int     @default(0) // 0-100
+  
+  // Academic Info
+  college           String
+  degree            String
+  graduationYear    Int
+  cgpa              Float
+  backlogs          Int       @default(0)
+  
+  // AI & Analytics
+  readinessScore    Int       @default(0) // 0-100
+  readinessLevel    ReadinessLevel @default(NEEDS_ATTENTION)
+  hiringProbability Float     @default(0.0) // 0.0 - 1.0
+  atsScore          Int       @default(0)
+  riskFactors       Json?
+  
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  
+  skills            Skill[]
+  projects          Project[]
+  certifications    Certification[]
+  achievements      Achievement[]
+  resumes           Resume[]
+  aiAnalyses        AIAnalysis[]
+  readinessReports  ReadinessReport[]
+  hiringPredictions HiringPrediction[]
+  recommendations   Recommendation[]
+}
+
+model PlacementOfficer {
+  id          String    @id @default(cuid())
+  userId      String    @unique
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  departmentId String?
+  department  Department? @relation(fields: [departmentId], references: [id])
+  firstName   String
+  lastName    String
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Admin {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  firstName String
+  lastName  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Skill {
+  id          String   @id @default(cuid())
+  studentId   String
+  student     Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  name        String
+  category    String   // e.g., "Technical", "Soft", "Framework", "Tool"
+  proficiency Int      // 1-5
+  createdAt   DateTime @default(now())
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  studentId   String
+  student     Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  title       String
+  description String
+  url         String?
+  technologies Json // Array of strings
+  createdAt   DateTime @default(now())
+}
+
+model Certification {
+  id          String   @id @default(cuid())
+  studentId   String
+  student     Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  name        String
+  issuer      String
+  issueDate   DateTime
+  expiryDate  DateTime?
+  credentialId String?
+  url         String?
+  createdAt   DateTime @default(now())
+}
+
+model Achievement {
+  id          String   @id @default(cuid())
+  studentId   String
+  student     Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  title       String
+  description String
+  date        DateTime
+  type        String   // e.g., "Hackathon", "Award", "Competition"
+  createdAt   DateTime @default(now())
+}
+
+model Resume {
+  id          String   @id @default(cuid())
+  studentId   String
+  student     Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  fileUrl     String   // Cloudinary URL
+  fileName    String
+  version     Int      @default(1)
+  parsedData  Json?    // Extracted text and metadata
+  createdAt   DateTime @default(now())
+}
+
+model AIAnalysis {
+  id          String   @id @default(cuid())
+  studentId   String
+  student     Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  type        String   // e.g., "SKILL_GAP", "RECRUITER_PERSPECTIVE", "RESUME_INTELLIGENCE"
+  summary     String
+  strengths   Json
+  weaknesses  Json
+  recommendations Json
+  metadata    Json?
+  createdAt   DateTime @default(now())
+}
+
+model ReadinessReport {
+  id          String   @id @default(cuid())
+  studentId   String
+  student     Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  score       Int
+  level       ReadinessLevel
+  academicScore Float
+  skillsScore   Float
+  projectsScore Float
+  resumeScore   Float
+  reasoning   String
+  createdAt   DateTime @default(now())
+}
+
+model HiringPrediction {
+  id          String   @id @default(cuid())
+  studentId   String
+  student     Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  probability Float    // 0.0 - 1.0
+  confidence  Float    // 0.0 - 1.0
+  reasoning   String
+  targetRoles Json
+  expectedOutcome String
+  createdAt   DateTime @default(now())
+}
+
+model Recommendation {
+  id          String   @id @default(cuid())
+  studentId   String
+  student     Student  @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  category    String   // e.g., "SKILL", "CERTIFICATION", "PROJECT", "NETWORKING", "INTERVIEW"
+  title       String
+  description String
+  priority    String   // "HIGH", "MEDIUM", "LOW"
+  isCompleted Boolean  @default(false)
+  dueDate     DateTime?
+  createdAt   DateTime @default(now())
+}
+
+model Notification {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title       String
+  message     String
+  type        String   // "RISK", "RECOMMENDATION", "SCORE_DROP", "RESUME_UPDATE"
+  isRead      Boolean  @default(false)
+  createdAt   DateTime @default(now())
+}
+
+model ActivityLog {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  action      String
+  entity      String?
+  entityId    String?
+  ipAddress   String?
+  createdAt   DateTime @default(now())
+}

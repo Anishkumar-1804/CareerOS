@@ -1,0 +1,118 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Space Theme: Deep Void & Cosmic Accents */
+    --background: 240 20% 3%; /* #05050A */
+    --foreground: 0 0% 98%;
+    --card: 240 15% 6%; /* #0B0B14 */
+    --card-foreground: 0 0% 98%;
+    --popover: 240 15% 6%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 262 83% 58%; /* Cosmic Purple #8B5CF6 */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 10% 12%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 10% 12%;
+    --muted-foreground: 240 5% 65%;
+    --accent: 217 91% 60%; /* Nebula Blue #3B82F6 */
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 10% 15%;
+    --input: 240 10% 12%;
+    --ring: 262 83% 58%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    background-image: 
+      radial-gradient(ellipse at top, rgba(30, 27, 75, 0.4) 0%, transparent 50%),
+      radial-gradient(ellipse at bottom right, rgba(59, 130, 246, 0.1) 0%, transparent 40%);
+    background-attachment: fixed;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  /* Premium Space Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-zinc-800 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-cosmic-purple;
+  }
+}
+
+@layer components {
+  /* Cosmic Glassmorphism */
+  .glass-panel {
+    @apply bg-space-900/60 backdrop-blur-2xl border border-white/5 shadow-[0_8px_32px_rgba(0,0,0,0.4)];
+  }
+  
+  .glass-card {
+    @apply bg-space-900/40 backdrop-blur-xl border border-white/5 rounded-2xl shadow-lg hover:border-cosmic-purple/20 transition-all duration-300;
+  }
+
+  .glass-input {
+    @apply bg-space-950/50 border border-white/10 text-zinc-100 placeholder-zinc-500 
+           focus:outline-none focus:ring-2 focus:ring-cosmic-purple/30 focus:border-cosmic-purple/50 
+           transition-all duration-200 rounded-xl;
+  }
+
+  /* Cosmic Glow Effects */
+  .glow-purple {
+    @apply shadow-[0_0_20px_rgba(139,92,246,0.3)];
+  }
+  
+  .glow-blue {
+    @apply shadow-[0_0_20px_rgba(59,130,246,0.3)];
+  }
+
+  /* Text Gradients */
+  .text-gradient-cosmic {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-cosmic-purple via-cosmic-blue to-cosmic-cyan;
+  }
+  
+  .text-gradient-success {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-emerald-400 to-cosmic-cyan;
+  }
+
+  /* Starry Background Animation */
+  .stars-bg {
+    position: relative;
+    overflow: hidden;
+  }
+  .stars-bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: 
+      radial-gradient(1px 1px at 20px 30px, rgba(255,255,255,0.4), transparent),
+      radial-gradient(1px 1px at 40px 70px, rgba(255,255,255,0.3), transparent),
+      radial-gradient(1.5px 1.5px at 90px 40px, rgba(255,255,255,0.5), transparent),
+      radial-gradient(1px 1px at 130px 80px, rgba(255,255,255,0.3), transparent);
+    background-size: 200px 200px;
+    animation: twinkle 8s ease-in-out infinite;
+    pointer-events: none;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
